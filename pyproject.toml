@@ -1,0 +1,48 @@
+[project]
+name = "docgen-mcp"
+version = "0.1.0"
+description = "Serveur MCP de génération automatique de documentation pour projets data science / data analyse."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "DocGen MCP" }]
+
+dependencies = [
+    # Serveur MCP — exposition des outils à OpenWebUI (cf. CLAUDE.md).
+    "fastmcp>=0.2.0",
+    # Parsing SQL / dbt multi-dialecte (BigQuery, Postgres, Snowflake, etc.).
+    "sqlglot>=23.0.0",
+    # Lecture officielle des notebooks Jupyter (.ipynb).
+    "nbformat>=5.9.0",
+    # Moteur de templates pour le rendu HTML (Sharepoint) et Markdown (README).
+    "jinja2>=3.1.0",
+    # Validation de la configuration et chargement du .env.
+    "pydantic-settings>=2.0.0",
+    # Client LLM universel — indispensable pour rester agnostique du provider
+    # (Claude, GPT-4o, Ollama, Mistral...). Tout appel LLM passe par ici.
+    "litellm>=1.40.0",
+    # Lecture du fichier templates/template_config.yaml.
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Tests unitaires des parsers.
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+# Point d'entrée exécutable du serveur MCP : `docgen-mcp` lance mcp_server.main().
+docgen-mcp = "mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["parsers", "generators"]
+# Modules racine (non groupés en packages) à inclure dans l'installation.
+py-modules = ["mcp_server", "config"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
