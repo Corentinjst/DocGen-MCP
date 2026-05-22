@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────
+# DocGen MCP — configuration des templates
+#
+# Ce fichier déclare les sections de la documentation, leur ordre,
+# si elles sont obligatoires, et pour quels types de projet elles
+# s'activent. C'est la source de vérité consommée par le moteur
+# de génération : modifier ce fichier suffit à ajouter / retirer
+# / réordonner une section, sans toucher au code Python.
+#
+# Champs par section :
+#   - name         : identifiant logique (utilisé dans les templates
+#                    Jinja2 via la variable `enabled_sections`).
+#   - title        : titre humain affiché dans la doc.
+#   - required     : si true, la section apparaît même vide
+#                    (sera remplie avec [À COMPLÉTER]).
+#   - project_types: liste des types de projet où la section est active.
+#                    Valeurs possibles : etl, analyse, notebook.
+# ─────────────────────────────────────────────────────────────
+
+sections:
+  - name: description
+    title: "Description générale du projet"
+    required: true
+    project_types: [etl, analyse, notebook]
+
+  - name: source_tables
+    title: "Tables sources"
+    required: false
+    project_types: [etl, analyse, notebook]
+
+  - name: output_tables
+    title: "Tables créées / outputs"
+    required: false
+    project_types: [etl, notebook]
+
+  - name: transformations
+    title: "Règles de gestion et transformations"
+    required: false
+    project_types: [etl, analyse, notebook]
+
+  - name: dependencies
+    title: "Dépendances entre fichiers"
+    required: false
+    project_types: [etl]
+
+  - name: glossary
+    title: "Glossaire métier"
+    required: false
+    project_types: [etl, analyse, notebook]
+
+  - name: limitations
+    title: "Limitations et points d'attention"
+    required: false
+    project_types: [etl, analyse, notebook]
+
+# ── Options de rendu Markdown ────────────────────────────────
+markdown_options:
+  toc: true                              # sommaire cliquable en début de doc
+  code_blocks_for_transformations: true  # blocs de code pour illustrer les transformations clés
+  badges: false                          # badges shields.io en en-tête (désactivés)
+
+# ── Options de rendu HTML ────────────────────────────────────
+html_options:
+  style: corporate  # palette neutre, sobre, adaptée à Sharepoint
